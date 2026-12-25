@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+*.p12
+private/
+profiles/
+subscriptions/
+.DS_Store
+Thumbs.db
