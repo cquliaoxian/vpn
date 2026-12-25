@@ -715,6 +715,12 @@ if (remoteResource && version >= 921 && !inRetry) {
   var agent = DecodeParameter(resourceParams.get("user-agent") ?? "")
   invalidUserAgent = /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(agent)
   retryUserAgent = agent.trim() || (resourceParams.get("UA") === "1" ? UA_Retry : "")
+  // Request the Clash variant once for YToo nodes delivered without hosts.
+  if (!retryUserAgent && !resourceParams.has("UA") && !resourceParams.has("user-agent") &&
+      !/^hosts:\s*$/m.test(content0) &&
+      /^\s*anytls\s*=\s*[\w.-]+\.163cdn-agent\.net:\d+/im.test(content0)) {
+    retryUserAgent = "clash-verge/v2.4.0"
+  }
 }
 var Pinfo = resourceParams.get("info") === "1"
 var Pin0 = KeywordParameter("in")
