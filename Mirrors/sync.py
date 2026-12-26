@@ -68,6 +68,7 @@ def rewrite_dependencies(data, source, target, known):
 
 def main():
     sources = json.loads((ROOT / "Mirrors/sources.json").read_text(encoding="utf-8"))
+    optional = set(json.loads((ROOT / "Mirrors/optional-sources.json").read_text(encoding="utf-8")))
     known = dict(sources)
     pending = dict(sources)
     downloaded = {}
@@ -101,9 +102,10 @@ def main():
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
     for source, error in sorted(failures.items()):
-        print(f"{source}: {error}", file=sys.stderr)
+        level = "warning: " if source in optional and source not in unavailable else ""
+        print(f"{level}{source}: {error}", file=sys.stderr)
     print(f"Fetched {len(downloaded) - len(blocked)} of {len(known)} resources")
-    return bool(failures)
+    return bool(failures.keys() - optional or failures.keys() & unavailable)
 
 
 if __name__ == "__main__":

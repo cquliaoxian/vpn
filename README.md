@@ -36,3 +36,5 @@ Quantumult X build 921+ 收到未带 hosts 的 YToo AnyTLS 节点时，会以 Cl
 | [Mirrors/sources.json](Mirrors/sources.json) | 上游地址和相应的镜像路径 |
 
 [同步工作流](.github/workflows/sync-vpn-mirrors.yml) 每周一北京时间 04:23 检查上游，也可在 Actions 中手动运行。它会保存成功下载的变更，下载失败时保留上次可用版本并在运行日志中报告。规则提供器和 Quantumult X 远程规则、重写的更新间隔为 604800 秒。
+
+原配置中已注释的 Spotify 分流规则保留最近一次可用副本。该可选来源仍会定期检查，失败时记录警告。
